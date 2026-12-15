@@ -11,5 +11,5 @@ About:
   昔のプロトコルを自分で実装し直して遊んでいます。
 
 Links:
-  GitHub     https://github.com/yuki-stude
+  GitHub     https://github.com/yuki-stude/fingerd
   Portfolio  https://yukistude.dev
