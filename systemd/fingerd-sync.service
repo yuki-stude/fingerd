@@ -1,0 +1,24 @@
+[Unit]
+Description=pull fingerd profiles from GitHub
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+# 書き込みはこのユーザーの /opt/fingerd/repo だけ。fingerd/gopherd は読むだけ
+User=fingerd-sync
+# GitHubの main を取ってきて、手元(VPS)の内容をそれに合わせる
+ExecStart=/usr/bin/git -C /opt/fingerd/repo fetch --quiet origin main
+ExecStart=/usr/bin/git -C /opt/fingerd/repo reset --quiet --hard FETCH_HEAD
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/opt/fingerd/repo
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+TimeoutStartSec=60

@@ -1,0 +1,2 @@
+# Windowsで編集しても、改行はLFのまま保存・送信する (systemdやfingerの表示が崩れないように)
+* text=auto eol=lf

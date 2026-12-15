@@ -1,0 +1,6 @@
+finger.yukistude.dev　finger server
+
+Users:
+  yuki   -> finger  yuki@finger.yukistude.dev
+
+Try: finger yuki@finger.yukistude.dev

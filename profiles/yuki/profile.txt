@@ -1,0 +1,15 @@
++---------------------------------------------+
+|   finger.yukistude.dev  /  finger service   |
++---------------------------------------------+
+
+Login: yuki                       Name: 大塚優輝 (Ootuka yuki)
+Home:  https://finger.yukistude.dev     Shell:　/bin/bash
+
+About:
+  2006年生まれ
+  現在ネットワークとセキュリティについて勉強中。
+  昔のプロトコルを自分で実装し直して遊んでいます。
+
+Links:
+  GitHub     https://github.com/yuki-stude
+  Portfolio  https://yukistude.dev

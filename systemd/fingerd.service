@@ -1,0 +1,25 @@
+[Unit]
+Description=finger server (RFC 1288)
+Requires=fingerd.socket
+After=network.target
+
+[Service]
+# profiles は GitHub から取ってきた /opt/fingerd/repo の中を読む (fingerd-sync.timer 参照)
+ExecStart=/usr/bin/python3 /opt/fingerd/fingerd.py --profiles /opt/fingerd/repo/profiles
+# root ではなく使い捨てのユーザーで動かす。79番はsystemdが開けて渡すので特権は不要
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+MemoryMax=64M
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

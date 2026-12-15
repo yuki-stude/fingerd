@@ -1,0 +1,10 @@
+[Unit]
+Description=gopher server socket (RFC 1436)
+
+[Socket]
+# IPv4とIPv6の両方で70番を待ち受ける
+ListenStream=70
+BindIPv6Only=both
+
+[Install]
+WantedBy=sockets.target

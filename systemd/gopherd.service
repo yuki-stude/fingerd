@@ -1,0 +1,25 @@
+[Unit]
+Description=gopher server (RFC 1436)
+Requires=gopherd.socket
+After=network.target
+
+[Service]
+# --gopher-host はメニューのリンクに書かれるホスト名。外からこの名前でVPSに届くものにする
+ExecStart=/usr/bin/python3 /opt/fingerd/fingerd.py --gopher --gopher-host yukistude.dev --profiles /opt/fingerd/repo/profiles
+# root ではなく使い捨てのユーザーで動かす。70番はsystemdが開けて渡すので特権は不要
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+MemoryMax=64M
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

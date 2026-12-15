@@ -1,0 +1,10 @@
+[Unit]
+Description=finger server socket (RFC 1288)
+
+[Socket]
+# IPv4とIPv6の両方で79番を待ち受ける
+ListenStream=79
+BindIPv6Only=both
+
+[Install]
+WantedBy=sockets.target

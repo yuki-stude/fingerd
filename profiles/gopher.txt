@@ -1,0 +1,8 @@
+yukistude.dev gopher hole
+=========================
+
+Welcome! This is a small gopher server.
+The same profile is also available via finger:
+  finger yuki@yukistude.dev
+
+ようこそ。fingerと同じプロフィールをGopherでも置いています。
